@@ -1,0 +1,11 @@
+html {
+  scroll-behavior: smooth;
+  background: #15161b;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #15161b;
+}

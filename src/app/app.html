@@ -1,0 +1,218 @@
+<!-- skip link -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="navbar">
+    <a class="logo" href="#" (click)="scrollToSection('hero-section', $event)">
+      <img [src]="logoSvg()" alt="{{ name }} logo" class="logo-img" />
+      <span class="logo-text">{{ name }}</span>
+    </a>
+    <ul class="nav-list">
+      <li><a [class.active]="activeSection === 'hero-section'" href="#" (click)="scrollToSection('hero-section', $event)">// home</a></li>
+      <li><a [class.active]="activeSection === 'expertise'" href="#" (click)="scrollToSection('expertise', $event)">// expertise</a></li>
+      <li><a [class.active]="activeSection === 'work'" href="#" (click)="scrollToSection('work', $event)">// work</a></li>
+      <li><a [class.active]="activeSection === 'experience'" href="#" (click)="scrollToSection('experience', $event)">// experience</a></li>
+      <li><a [class.active]="activeSection === 'skills'" href="#" (click)="scrollToSection('skills', $event)">// skills</a></li>
+      <li><a [class.active]="activeSection === 'testimonials'" href="#" (click)="scrollToSection('testimonials', $event)">// testimonials</a></li>
+      <li><a [class.active]="activeSection === 'contact'" href="#" (click)="scrollToSection('contact', $event)">// contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section id="hero-section" class="hero">
+    <div class="hero-content">
+      <h1 class="reveal">{{ heroName }}</h1>
+      <p class="hero-sub reveal">{{ subtitle }}</p>
+      <p class="hero-about reveal">{{ about }}</p>
+      <div class="contact-quick reveal">
+        <a class="contact-item" [href]="'mailto:' + email">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">{{ email }}</span>
+        </a>
+        <a class="contact-item" [href]="'tel:' + phone">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value">{{ phone }}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expertise -->
+  <section id="expertise" class="section-container expertise">
+    <h2 class="section-title reveal reveal-left">My Expertise</h2>
+    <div class="expertise-grid">
+      @for (item of expertise; track item.title) {
+        <article class="expertise-card reveal">
+          <h3>{{ item.title }}</h3>
+          <p class="expertise-sub">{{ item.subtitle }}</p>
+          <p>{{ item.description }}</p>
+        </article>
+      }
+    </div>
+    <blockquote class="expertise-quote reveal reveal-right">
+      <p>{{ quote.text }}</p>
+      <footer>{{ quote.author }}, <cite>{{ quote.source }}</cite></footer>
+    </blockquote>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="section-container work">
+    <div class="work-intro">
+      <h2 class="section-title reveal reveal-left">Featured Work</h2>
+      <p class="reveal">{{ featuredProject.title }}</p>
+      <p class="featured-project-desc reveal">{{ featuredProject.description }}</p>
+    </div>
+
+    <div class="project-filters reveal">
+      <span class="filter-label">Filter by</span>
+      @for (cat of categories; track cat) {
+        <button
+          type="button"
+          class="filter-chip"
+          [class.active]="cat === selectedCategory"
+          [attr.aria-pressed]="cat === selectedCategory"
+          (click)="setCategory(cat)"
+        >
+          {{ cat }}
+        </button>
+      }
+    </div>
+
+    <div class="project-grid">
+      @for (project of filteredProjects; track project.title) {
+        <article class="project-card reveal">
+          <div class="project-card-body">
+            <h4 class="project-title">{{ project.title }}</h4>
+            <p class="project-category">{{ project.category }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="section-container experience-section">
+    <h2 class="section-title reveal reveal-left">Professional Experience</h2>
+    <div class="experience-list">
+      @for (exp of experience; track exp.company) {
+        <article class="experience-card reveal">
+          <div class="exp-header">
+            <div>
+              <span class="exp-role">{{ exp.role }}</span>
+              <span class="exp-company">{{ exp.company }}</span>
+              <span class="exp-period">{{ exp.period }}</span>
+            </div>
+            <span class="exp-location">{{ exp.location }}</span>
+          </div>
+          <p class="exp-desc">{{ exp.description }}</p>
+          @if (exp.responsibilities && exp.responsibilities.length > 0) {
+            <ul class="exp-responsibilities">
+              @for (resp of exp.responsibilities; track resp) {
+                <li>{{ resp }}</li>
+              }
+            </ul>
+          }
+          @if (exp.projects && exp.projects.length > 0) {
+            <div class="exp-projects">
+              <strong>Project Involvement</strong>
+              <div class="exp-project-list">
+                @for (proj of exp.projects; track proj) {
+                  <span class="exp-project">{{ proj }}</span>
+                }
+              </div>
+            </div>
+          }
+          <div class="exp-skills">
+            @for (skill of exp.skills; track skill) {
+              <span class="exp-skill">{{ skill }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section-container skills-section">
+    <h2 class="section-title reveal reveal-left">Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-category reveal">
+        <h3>Languages & Frameworks</h3>
+        <p>{{ technicalSkills.languages }}</p>
+      </div>
+      <div class="skill-category reveal">
+        <h3>Databases & Tools</h3>
+        <p>{{ technicalSkills.databases }}</p>
+      </div>
+      <div class="skill-category reveal">
+        <h3>Messaging & Integration</h3>
+        <p>{{ technicalSkills.messaging }}</p>
+      </div>
+      <div class="skill-category reveal">
+        <h3>DevOps & Containerization</h3>
+        <p>{{ technicalSkills.devops }}</p>
+      </div>
+      <div class="skill-category reveal">
+        <h3>Cloud & Low-Code</h3>
+        <p>{{ technicalSkills.cloud }}</p>
+      </div>
+      <div class="skill-category reveal">
+        <h3>Development Tools & AI</h3>
+        <p>{{ technicalSkills.tools }}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials" class="section-container testimonials">
+    <h2 class="section-title reveal reveal-left">Testimonials</h2>
+    <p class="testimonial-source-note">Paraphrased summaries of LinkedIn recommendations</p>
+    <div class="testimonial-grid">
+      @for (t of testimonials; track t.author) {
+        <article class="testimonial-card reveal">
+          <div class="testimonial-avatar" aria-hidden="true">{{ t.initials }}</div>
+          <p class="testimonial-text">{{ t.summary }}</p>
+          <div class="testimonial-author">
+            <h4 class="author-name">{{ t.author }}</h4>
+            <p class="author-role">{{ t.role }}</p>
+            @if (t.company) {
+              <p class="author-company">{{ t.company }}</p>
+            }
+            <p class="author-context">{{ t.context }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="contact-content">
+      <h2 class="contact-heading reveal">{{ contact.heading }}</h2>
+      <p class="contact-sub reveal">{{ contact.subheading }}</p>
+      <a class="contact-email reveal" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      <a class="contact-phone reveal" [href]="'tel:' + contact.phone">{{ contact.phone }}</a>
+    </div>
+  </section>
+
+</main>
+
+<button
+  type="button"
+  class="scroll-cue"
+  [class.scroll-cue-up]="isAtPageBottom"
+  [attr.aria-label]="isAtPageBottom ? 'Scroll to top' : 'Scroll to next section'"
+  (click)="scrollPage()"
+>
+  <span>{{ isAtPageBottom ? 'Back to top' : 'Scroll to explore' }}</span>
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 5v14m-7-7 7 7 7-7" />
+  </svg>
+</button>
+
+<footer class="site-footer">
+  <p>&copy; 2026. Made with passion by <a href="#">{{ name }}</a>. All right reserved.</p>
+</footer>
